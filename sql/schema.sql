@@ -1,0 +1,16 @@
+CREATE TABLE chats (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  uuid VARCHAR(64) UNIQUE,
+  expires_at DATETIME,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE messages (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  chat_id INT,
+  sender VARCHAR(32),
+  content TEXT,
+  content_type VARCHAR(32) DEFAULT 'text',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (chat_id) REFERENCES chats(id) ON DELETE CASCADE
+);
